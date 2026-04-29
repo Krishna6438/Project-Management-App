@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowBoard | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="dashboard">
+  <div class="page-bg"></div>
+
+  <div id="loadingOverlay" class="loading-overlay hidden" aria-hidden="true">
+    <div class="spinner"></div>
+    <p>Syncing your boards...</p>
+  </div>
+
+  <header class="topbar glass">
+    <div class="brand-wrap">
+      <div class="logo-dot"></div>
+      <span class="brand">FlowBoard</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="navUserName" class="user-badge"></span>
+      <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+    </div>
+  </header>
+
+  <main class="dashboard-shell">
+    <aside class="sidebar glass">
+      <div class="sidebar-header">
+        <h2>Boards</h2>
+        <button id="newBoardBtn" class="btn btn-primary">Create New Board</button>
+      </div>
+      <ul id="boardsList" class="board-list"></ul>
+      <div id="boardsEmpty" class="empty-panel hidden">
+        <div class="empty-icon">+</div>
+        <p>No boards yet. Create your first board.</p>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspace-controls glass">
+        <div>
+          <h1 id="activeBoardTitle">Select a board</h1>
+          <p class="subtle" id="boardMeta">No board selected</p>
+        </div>
+        <div class="filters">
+          <input id="searchInput" type="text" placeholder="Search tasks..." />
+          <select id="statusFilter">
+            <option value="all">All Status</option>
+            <option value="todo">To Do</option>
+            <option value="inprogress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card glass">
+          <p>Total Boards</p>
+          <h3 id="statBoards">0</h3>
+        </article>
+        <article class="stat-card glass">
+          <p>Total Tasks</p>
+          <h3 id="statTasks">0</h3>
+        </article>
+        <article class="stat-card glass">
+          <p>Completed</p>
+          <h3 id="statDone">0</h3>
+        </article>
+        <article class="stat-card glass">
+          <p>Progress</p>
+          <h3 id="statProgress">0%</h3>
+        </article>
+      </div>
+
+      <div class="workspace-stage">
+        <div class="kanban-wrap">
+          <div id="kanbanBoard" class="kanban-grid">
+            <article class="kanban-column glass" data-status="todo">
+              <header>
+                <h3>To Do</h3>
+                <button class="btn btn-mini add-task-btn" data-status="todo">+ Add Task</button>
+              </header>
+              <div class="drop-zone" data-status="todo"></div>
+            </article>
+
+            <article class="kanban-column glass" data-status="inprogress">
+              <header>
+                <h3>In Progress</h3>
+                <button class="btn btn-mini add-task-btn" data-status="inprogress">+ Add Task</button>
+              </header>
+              <div class="drop-zone" data-status="inprogress"></div>
+            </article>
+
+            <article class="kanban-column glass" data-status="done">
+              <header>
+                <h3>Done</h3>
+                <button class="btn btn-mini add-task-btn" data-status="done">+ Add Task</button>
+              </header>
+              <div class="drop-zone" data-status="done"></div>
+            </article>
+          </div>
+
+          <div id="tasksEmpty" class="empty-workspace hidden glass">
+            <div class="empty-illustration" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <h3>No tasks to show</h3>
+            <p>Create a task or adjust your search/filter criteria.</p>
+          </div>
+        </div>
+
+        <aside class="insights glass">
+          <div class="insight-block">
+            <h3>Recent Activity</h3>
+            <ul id="activityList" class="insight-list"></ul>
+          </div>
+          <div class="insight-block">
+            <h3>Upcoming Deadlines</h3>
+            <ul id="upcomingList" class="insight-list"></ul>
+          </div>
+          <div class="insight-block">
+            <h3>Workflow Health</h3>
+            <p id="healthText" class="subtle">Select a board to view workflow quality.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="taskModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <h3 id="taskModalTitle">Add Task</h3>
+        <button id="closeTaskModal" class="btn btn-ghost">Close</button>
+      </div>
+      <form id="taskForm" novalidate>
+        <input type="hidden" id="taskId" />
+        <input type="hidden" id="taskStatus" value="todo" />
+        <label>
+          Title
+          <input type="text" id="taskTitle" required minlength="2" maxlength="70" placeholder="Task title" />
+        </label>
+        <label>
+          Description
+          <textarea id="taskDescription" rows="4" maxlength="280" placeholder="Describe this task"></textarea>
+        </label>
+        <label>
+          Due Date
+          <input type="date" id="taskDate" />
+        </label>
+        <button type="submit" class="btn btn-primary full">Save Task</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="boardModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <h3>Create New Board</h3>
+        <button id="closeBoardModal" class="btn btn-ghost">Close</button>
+      </div>
+      <form id="boardForm" novalidate>
+        <label>
+          Board Name
+          <input id="boardName" type="text" required minlength="2" maxlength="40" placeholder="Product Roadmap" />
+        </label>
+        <button type="submit" class="btn btn-primary full">Create Board</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

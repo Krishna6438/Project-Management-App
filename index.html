@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowBoard | Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="auth">
+  <div class="page-bg"></div>
+
+  <div id="loadingOverlay" class="loading-overlay hidden" aria-hidden="true">
+    <div class="spinner"></div>
+    <p>Loading your workspace...</p>
+  </div>
+
+  <main class="auth-shell">
+    <section class="auth-hero glass">
+      <p class="announcement">Now with smart board insights and team flow scoring</p>
+      <p class="kicker">Collaborative Project Management</p>
+      <h1>Plan, prioritize, and <span class="gradient-text">ship faster</span> with confidence.</h1>
+      <p>
+        FlowBoard is a Trello-like workspace with a premium dark interface,
+        drag-and-drop kanban flow, and real-time local persistence.
+      </p>
+
+      <div class="hero-grid">
+        <article class="hero-tile tile-feature">
+          <h3>Live Kanban Flow</h3>
+          <p>Move work across stages with drag feedback, status tracking, and zero-friction updates.</p>
+          <small>To Do -> In Progress -> Done</small>
+        </article>
+
+        <article class="hero-tile tile-metric">
+          <strong>2x</strong>
+          <span>Faster sprint planning</span>
+        </article>
+
+        <article class="hero-tile tile-metric">
+          <strong>100%</strong>
+          <span>Local-first persistence</span>
+        </article>
+
+        <article class="hero-tile tile-preview">
+          <div class="preview-head">
+            <span class="dot red"></span>
+            <span class="dot amber"></span>
+            <span class="dot green"></span>
+            <p>FlowBoard Preview</p>
+          </div>
+          <div class="preview-columns">
+            <div>
+              <label>To Do</label>
+              <span>Wireframe update</span>
+              <span>Pricing copy</span>
+            </div>
+            <div>
+              <label>In Progress</label>
+              <span>Dashboard polish</span>
+            </div>
+            <div>
+              <label>Done</label>
+              <span>Auth setup</span>
+              <span>Sample data</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="hero-orbs" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </section>
+
+    <section class="auth-card glass">
+      <div class="auth-layout">
+        <div class="auth-nav">
+          <div class="auth-tabs vertical" role="tablist" aria-orientation="vertical" aria-label="Authentication tabs">
+            <button class="tab-btn active" id="loginTabBtn" data-target="loginPanel" role="tab" aria-selected="true">Login</button>
+            <button class="tab-btn" id="registerTabBtn" data-target="registerPanel" role="tab" aria-selected="false">Register</button>
+          </div>
+          <div class="demo-note">
+            <p>Try Demo Account</p>
+            <small>Email: demo@flowboard.dev<br />Password: demo123</small>
+          </div>
+        </div>
+
+        <div class="auth-content">
+          <div id="loginPanel" class="auth-panel active" role="tabpanel">
+            <h2>Welcome back</h2>
+            <form id="loginForm" novalidate>
+              <label>
+                Email
+                <input type="email" id="loginEmail" placeholder="you@example.com" required />
+              </label>
+              <label>
+                Password
+                <input type="password" id="loginPassword" placeholder="Enter password" required minlength="6" />
+              </label>
+              <button type="submit" class="btn btn-primary full">Sign In</button>
+            </form>
+          </div>
+
+          <div id="registerPanel" class="auth-panel" role="tabpanel">
+            <h2>Create account</h2>
+            <form id="registerForm" novalidate>
+              <label>
+                Name
+                <input type="text" id="registerName" placeholder="Your name" required minlength="2" />
+              </label>
+              <label>
+                Email
+                <input type="email" id="registerEmail" placeholder="you@example.com" required />
+              </label>
+              <label>
+                Password
+                <input type="password" id="registerPassword" placeholder="Minimum 6 characters" required minlength="6" />
+              </label>
+              <button type="submit" class="btn btn-primary full">Create Account</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
